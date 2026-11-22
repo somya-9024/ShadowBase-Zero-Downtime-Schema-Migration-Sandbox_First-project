@@ -1,0 +1,7 @@
+Week 2 - Day 8: Frontend and Backend Integration
+
+Frontend Development: Explored the basics of frontend structure and understood how different user interface components are organized to interact with the application.
+
+Backend Integration: Learned how frontend components communicate with backend services through REST APIs. Understood how data is sent from the frontend and processed by the backend.
+
+Data Flow: Studied the complete request and response cycle between frontend, backend, and database. Understood how these components work together to ensure smooth application functionality.
