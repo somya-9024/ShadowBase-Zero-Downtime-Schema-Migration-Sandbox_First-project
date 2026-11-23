@@ -1,0 +1,7 @@
+## Week 2 - Day 9: Backend Logic and CRUD Operations
+
+**CRUD Operations:** Learned about Create, Read, Update, and Delete operations and understood how these operations help manage application data efficiently.
+
+**Service Layer:** Explored how business logic is handled in the service layer and how it connects controllers with repositories to perform different operations.
+
+**Data Management:** Studied how data is stored, retrieved, updated, and deleted through backend operations. Understood how these operations help maintain proper communication between the application and database.
