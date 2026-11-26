@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: shadowbase
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: shadowbase
+      auto-offset-reset: latest          # only LIVE traffic is replayed
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        metadata.max.age.ms: 5000        # discover new Debezium topics quickly
+
+shadowbase:
+  prod:                                  # the "production" database (source of schema + CDC)
+    url: jdbc:postgresql://localhost:5433/prod
+    username: postgres
+    password: postgres
+  kafka:
+    enabled: true
+    topic-pattern: "prod\\.public\\..*"  # Debezium topics: <topic.prefix>.<schema>.<table>
+  shadow:
+    image: postgres:16-alpine
+    max-environments: 3
+    seed-rows-per-table: 1000
+  traffic:                               # demo traffic generator (can also be toggled from the UI)
+    enabled: false
+    mode: prod                           # prod = write to prod DB (needs Debezium) | synthetic = bypass Kafka
+    interval-ms: 400
+  analysis:
+    heavy-usage-threshold: 10            # writes seen on a column => "heavily used"
+
+logging:
+  level:
+    root: INFO
+    com.shadowbase: DEBUG
+    org.apache.kafka: WARN
+    org.testcontainers: INFO
+    com.github.dockerjava: WARN
