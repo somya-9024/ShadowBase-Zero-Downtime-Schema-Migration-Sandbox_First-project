@@ -11,6 +11,8 @@ import AnalysisPanel from './components/AnalysisPanel.jsx';
 import SchemaTree from './components/SchemaTree.jsx';
 import TrafficControls from './components/TrafficControls.jsx';
 import LayoutToggles from './components/LayoutToggles.jsx';
+import Verdict from './components/Verdict.jsx';
+import { computeVerdict } from './utils/verdict.js';
 
 const DEFAULT_SCRIPT = `-- Write your schema migration here, then press "Validate" (Ctrl/Cmd+Enter).
 -- Example: dropping a column that production still writes to will light up the console.
@@ -218,15 +220,23 @@ export default function App() {
     />
   );
   const showRight = layout.metrics || (layout.console && layout.consoleRight);
+  const verdict = computeVerdict({
+    ready: Boolean(ready),
+    metric: selected ? metrics[selected.id] : null,
+    analysis,
+    trafficRunning: traffic.running,
+  });
 
   return (
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-            <ellipse cx="16" cy="10" rx="9" ry="4" fill="#2dd4bf" />
-            <path d="M7 10v12c0 2.2 4 4 9 4s9-1.8 9-4V10" fill="none" stroke="#2dd4bf" strokeWidth="2" />
-            <path d="M7 16c0 2.2 4 4 9 4s9-1.8 9-4" fill="none" stroke="#2dd4bf" strokeWidth="2" opacity=".5" />
+          {/* a database and, behind it, its shadow copy */}
+          <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M13 13c0-2.2 4-4 9-4s9 1.8 9 4v13c0 2.2-4 4-9 4s-9-1.8-9-4z" fill="#3d3bf3" opacity=".25" />
+            <path d="M3 9c0-2.2 4-4 9-4s9 1.8 9 4v13c0 2.2-4 4-9 4s-9-1.8-9-4z" fill="#3d3bf3" />
+            <ellipse cx="12" cy="9" rx="9" ry="4" fill="#9a98ff" />
+            <path d="M3 16c0 2.2 4 4 9 4s9-1.8 9-4" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.6" />
           </svg>
           <div>
             <h1>ShadowBase</h1>
@@ -274,6 +284,8 @@ export default function App() {
         )}
 
         <div className="center">
+          <Verdict {...verdict} />
+
           <section className="panel editor-panel">
             <header className="panel-head">
               <h2>Migration Script</h2>

@@ -11,8 +11,23 @@ export function Sparkline({ values, width = 240, height = 48 }) {
     .map((v, i) => `${(i * step).toFixed(1)},${(height - 4 - (v / max) * (height - 8)).toFixed(1)}`)
     .join(' ');
   return (
-    <svg className="spark" width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-label="throughput chart">
-      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    <svg
+      className="spark"
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      aria-label="throughput chart"
+    >
+      <polyline
+        points={points}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
@@ -43,10 +58,10 @@ export default function MetricsDashboard({ metric, history, usage }) {
         <Card label="Error Rate" value={formatPercent(m.errorRate)} level={rateLevel(m.errorRate)}>
           <div className="card-sub">{formatCount(m.failed)} failed</div>
         </Card>
+        <Card label="Prod Events Consumed" value={formatCount(usage ? usage.consumed : 0)} level="neutral" />
         <Card label="Throughput" value={`${(m.qps || 0).toFixed(1)}/s`} level="neutral">
           <Sparkline values={history} />
         </Card>
-        <Card label="Prod Events Consumed" value={formatCount(usage ? usage.consumed : 0)} level="neutral" />
       </div>
 
       <h3 className="subhead">Hot production columns</h3>

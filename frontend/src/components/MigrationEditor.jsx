@@ -7,6 +7,36 @@ const SQL_KEYWORDS = [
   'DEFAULT', 'PRIMARY KEY', 'REFERENCES', 'UNIQUE', 'JOIN', 'ON', 'SET', 'VALUES',
 ];
 
+/** Editor colours that match the app: deep indigo background, soft pastel syntax colours. */
+function defineShadowTheme(monaco) {
+  monaco.editor.defineTheme('shadowbase', {
+    base: 'vs-dark',
+    inherit: true,
+    rules: [
+      { token: 'keyword', foreground: 'a5a3ff', fontStyle: 'bold' },
+      { token: 'keyword.sql', foreground: 'a5a3ff', fontStyle: 'bold' },
+      { token: 'comment', foreground: '6d72a8', fontStyle: 'italic' },
+      { token: 'string', foreground: '4be3a6' },
+      { token: 'string.sql', foreground: '4be3a6' },
+      { token: 'number', foreground: 'ffcb6b' },
+      { token: 'predefined.sql', foreground: '8ab4ff' },
+      { token: 'operator.sql', foreground: 'ff7a90' },
+    ],
+    colors: {
+      'editor.background': '#12132b',
+      'editor.foreground': '#dadcff',
+      'editorLineNumber.foreground': '#565b94',
+      'editorLineNumber.activeForeground': '#a5a3ff',
+      'editor.lineHighlightBackground': '#1a1c3d',
+      'editor.selectionBackground': '#3d3bf366',
+      'editorCursor.foreground': '#a5a3ff',
+      'editorGutter.background': '#12132b',
+      'minimap.background': '#0f1024',
+      'scrollbarSlider.background': '#2a2d5c88',
+    },
+  });
+}
+
 /**
  * IDE-like SQL editor (Microsoft Monaco). Features:
  *  - SQL syntax highlighting, line numbers, minimap
@@ -121,7 +151,8 @@ const MigrationEditor = forwardRef(function MigrationEditor(
     <Editor
       height="100%"
       defaultLanguage="sql"
-      theme="vs-dark"
+      theme="shadowbase"
+      beforeMount={defineShadowTheme}
       value={value}
       onChange={(v) => onChange(v ?? '')}
       onMount={handleMount}
